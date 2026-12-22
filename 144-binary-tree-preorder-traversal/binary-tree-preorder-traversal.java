@@ -16,29 +16,17 @@
 class Solution {
     public List<Integer> preorderTraversal(TreeNode root) {
         List<Integer> out = new ArrayList<>();
-        Stack<TreeNode> stack = new Stack<>();
-
-        if(root==null)
-        {
+        if(root==null){
             return out;
         }
-        stack.push(root);
-        
-        while(!stack.isEmpty())
-        {
-            TreeNode node = stack.pop();
-            out.add(node.val);
-            if(node.right!=null)
-            {
-                stack.add(node.right);
-            }
-            if(node.left!=null)
-            {
-                stack.add(node.left);
-            }
-            
-        }
+        traversal(root,out);
         return out;
-        
+    }
+    private void traversal(TreeNode root, List out){
+        if(root!=null){
+            out.add(root.val);
+            traversal(root.left,out);
+            traversal(root.right,out);
+        }
     }
 }
